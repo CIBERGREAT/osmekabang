@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OSIS SMKN REMBANG</title>
+  <style>
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8fafc;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      color: #1e40af;
+      text-decoration: none;
+    }
+    header {
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 2rem;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1e40af;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      padding: 0; margin: 0;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: linear-gradient(90deg, #dae8fc 0%, #f0f5ff 100%);
+      padding: 3rem 1rem;
+      border-radius: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-text {
+      max-width: 500px;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.25rem;
+      color: #1e40af;
+    }
+    .hero-text p {
+      font-weight: 600;
+      color: #374151;
+    }
+    .hero img {
+      max-width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgb(30 64 175 / 0.3);
+    }
+    /* Section titles */
+    h2.section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #1e40af;
+      position: relative;
+    }
+    h2.section-title::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #1e40af;
+      margin: 0.5rem auto 0 auto;
+      border-radius: 3px;
+    }
+    /* Feature box */
+    .features {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .feature {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      flex: 1 1 250px;
+      box-shadow: 0 2px 8px rgb(30 64 175 / 0.1);
+    }
+    .feature h3 {
+      color: #1e40af;
+      margin-top: 0;
+    }
+    /* Button */
+    .btn-primary {
+      background: #1e40af;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-block;
+      margin: 1rem auto 0 auto;
+      transition: background-color 0.3s ease;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: #154289;
+    }
+    /* Event Section */
+    .event img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+    }
+    /* Bidang */
+    .bidang-section {
+      background: #1e3a8a;
+      color: white;
+      padding: 3rem 1rem;
+      border-radius: 0 0 15px 15px;
+    }
+    .bidang-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .bidang-item {
+      background: rgba(255 255 255 / 0.1);
+      flex: 1 1 260px;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgb(0 0 0 / 0.15);
+      color: white;
+      text-align: center;
+      font-weight: 600;
+      cursor: default;
+      transition: background-color 0.3s ease;
+    }
+    .bidang-item:hover {
+      background: rgba(255 255 255 / 0.25);
+    }
+    /* Pesan Ketua */
+    .pesan-ketua {
+      margin: 3rem auto;
+      max-width: 600px;
+      text-align: center;
+      padding: 2rem 1rem;
+      box-shadow: 0 5px 15px rgb(30 64 175 / 0.15);
+      border-radius: 15px;
+      background: white;
+    }
+    .pesan-ketua img {
+      width: 160px;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+    }
+    /* Program Kerja */
+    .program-kerja {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .program-events, .school-events {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .event-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 3px 15px rgb(0 0 0 / 0.1);
+      flex: 1 1 300px;
+      max-width: 320px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .event-content {
+      padding: 1rem 1.25rem 1.5rem 1.25rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .event-content h4 {
+      margin: 0;
+      color: #1e40af;
+      font-weight: 700;
+    }
+    .event-content p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #475569;
+      flex-grow: 1;
+    }
+    /* Testimoni */
+    .testimoni-section {
+      background: #1e3a8a;
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+    .testimoni-list {
+      display: flex;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .testimoni-item {
+      background: rgba(255 255 255 / 0.1);
+      padding: 1.5rem;
+      border-radius: 12px;
+      flex: 1 1 350px;
+      box-shadow: 0 3px 15px rgb(0 0 0 / 0.2);
+      text-align: left;
+    }
+    .testimoni-item img {
+      width: 60px;
+      border-radius: 50%;
+      margin-bottom: 0.5rem;
+    }
+    .testimoni-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+      color: #fcd34d;
+    }
+    .testimoni-title {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #fbbf24;
+      margin-bottom: 0.75rem;
+    }
+    .testimoni-text {
+      font-size: 0.95rem;
+      line-height: 1.3;
+      white-space: pre-line;
+    }
+    /* Find Us Section */
+    .find-us {
+      max-width: 700px;
+      margin: 3rem auto;
+      text-align: center;
+    }
+    .find-us h3 {
+      color: #1e40af;
+      margin-bottom: 1rem;
+    }
+    .social-links a {
+      font-weight: 600;
+      margin: 0 0.75rem;
+      color: #1e40af;
+      display: inline-block;
+    }
+    .find-us img {
+      width: 180px;
+      border-radius: 15px;
+      margin: 1rem auto 0;
+      display: block;
+    }
+    /* Footer */
+    footer {
+      background: #1e40af;
+      color: white;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    footer a {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+      }
+      .features {
+        flex-direction: column;
+      }
+      .bidang-list {
+        flex-direction: column;
+        align-items: center;
+      }
+      .program-events, .school-events, .testimoni-list {
+        flex-direction: column;
+        align-items: center;
+      }
+      nav ul {
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 56px;
+        right: 0;
+        width: 160px;
+        border-radius: 0 0 0 10px;
+        padding: 1rem 0;
+        box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+        display: none;
+      }
+      nav ul.active {
+        display: flex;
+      }
+      nav ul li {
+        margin: 0.5rem 0;
+      }
+      .menu-toggle {
+        cursor: pointer;
+        display: block;
+      }
+    }
+    @media (min-width: 769px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Indonesia.svg/40px-Flag_of_Indonesia.svg.png" alt="Logo OSIS" />
+    <span>OSIS SMA ZION</span>
+  </div>
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#bidang">Bidang</a></li>
+      <li><a href="#event">Event</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Welcome <br /> <span style="color:#1e40af;">OSIS SMA ZION</span></h1>
+    <p>Official Website</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Siswa OSIS" />
+</section>
+
+<section>
+  <h2 class="section-title">Tempat Berkembang dan Berkreasi</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>Tingkatkan Kemandirian</h3>
+      <p>Belajar menjadi lebih mandiri dengan berbagai kegiatan yang melatih tanggung jawab.</p>
+    </div>
+    <div class="feature">
+      <h3>Berbagai Jenis Kegiatan</h3>
+      <p>Bergabung dalam bermacam kegiatan yang inspiratif dan edukatif dalam OSIS.</p>
+    </div>
+    <div class="feature">
+      <h3>Pengembangan Kreativitas Tanpa Batas</h3>
+      <p>Mengembangkan bakat dan kreativitas siswa dalam berbagai bidang.</p>
+    </div>
+  </div>
+</section>
+
+<section id="event">
+  <h2 class="section-title">Event OSIS Terkini</h2>
+  <div class="event">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event OSIS" />
+  </div>
+  <div style="text-align:center;">
+    <button class="btn-primary">Lihat Lebih Lengkap</button>
+  </div>
+</section>
+
+<section id="bidang" class="bidang-section">
+  <h2 class="section-title" style="color: white;">BIDANG</h2>
+  <p style="text-align: center; max-width: 660px; margin: 0 auto;">Berikut adalah bidang yang tersedia di OSIS SMA ZION yang bisa kamu ikuti dan kembangkan potensimu.</p>
+  <div class="bidang-list">
+    <div class="bidang-item">BIDANG 1</div>
+    <div class="bidang-item">BIDANG 2</div>
+    <div class="bidang-item">BIDANG 3</div>
+    <div class="bidang-item">BIDANG 4</div>
+    <div class="bidang-item">BIDANG 5</div>
+    <div class="bidang-item">BIDANG 6</div>
+  </div>
+</section>
+
+<section class="pesan-ketua">
+  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Ketua OSIS" />
+  <h2>Pesan Ketua OSIS</h2>
+  <p>"Selamat datang di OSIS SMA ZION! Kami mengajak kamu untuk bergabung dan aktif berpartisipasi dalam berbagai kegiatan organisasi ini supaya kamu semakin berkembang dan dapat menambah pengalaman. Mari kita jalin kerjasama dan ciptakan perubahan positif bersama!"</p>
+  <p><b>- Jason Burke Sieglar</b></p>
+</section>
+
+<section style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; text-align: center;">
+  <h2>Belajar dan Bekerja Bersama dalam Tim untuk menyukseskan Program Kerja</h2>
+  <div style="display:flex; gap:1rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem;">
+    <img src="https://images.unsplash.com/photo-1558981359-ff9a8d4f9b5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Tim OSIS" style="width: 320px; border-radius: 15px;"/>
+    <img src="https://images.unsplash.com/photo-1552024393-b75a9d229212?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Kerja Tim" style="width: 320px; border-radius: 15px;" />
+  </div>
+</section>
+
+<section class="program-kerja">
+  <h2 class="section-title">Program Kerja</h2>
+  <p>Kami menjalankan berbagai event terbesar dan acara sekolah yang menarik serta bermanfaat untuk seluruh siswa.</p>
+  
+  <h3>Our Biggest Events</h3>
+  <div class="program-events">
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1552453117-0a717a7545ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Event Cup" />
+      <div class="event-content">
+        <h4>EVENT CUP</h4>
+        <p>Turnamen antar kelas untuk mengasah kemampuan sportifitas dan kerjasama.</p>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f9f9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Event Competition" />
+      <div class="event-content">
+        <h4>EVENT COMPETITION</h4>
+        <p>Berbagai lomba dan kompetisi internal sekolah untuk menyalurkan bakat dan minat.</p>
+      </div>
+    </div>
+  </div>
+  
+  <h3>School Event</h3>
+  <div class="school-events">
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pentas Seni" />
+      <div class="event-content">
+        <h4>Pentas Seni</h4>
+        <p>Pertunjukan seni dari siswa untuk mengekspresikan kreativitas mereka.</p>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pertunjukan Raket" />
+      <div class="event-content">
+        <h4>Pertunjukan Raket</h4>
+        <p>Acara khusus yang menunjukkan kepiawaian siswa dalam berbagai olahraga.</p>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Pentas Paduan Suara" />
+      <div class="event-content">
+        <h4>Pentas Paduan Suara</h4>
+        <p>Penampilan kelompok paduan suara sekolah dalam berbagai acara.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni" class="testimoni-section">
+  <h2 class="section-title" style="color:white;">Testimoni Alumni Pengurus OSIS</h2>
+  <p style="max-width: 600px; margin: 0 auto 2rem auto; color: #dbeafe;">Berikut testimoni dari alumni pengurus OSIS yang pernah bergabung dan berkontribusi.</p>
+  <div class="testimoni-list">
+    <div class="testimoni-item">
+      <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael Garrison" />
+      <div class="testimoni-name">Michael Garrison</div>
+      <div class="testimoni-title">Ketua OSIS 2020</div>
+      <div class="testimoni-text">
+      "Menjadi pengurus OSIS sangat mengubah cara pandang saya terhadap kerja sama dan kepemimpinan. Banyak pengalaman dan pelajaran berharga yang saya dapatkan selama masa jabatan."
+      </div>
+    </div>
+    <div class="testimoni-item">
+      <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Adiel Vernon Pangestu" />
+      <div class="testimoni-name">Adiel Vernon Pangestu</div>
+      <div class="testimoni-title">Wakil Ketua OSIS 2021</div>
+      <div class="testimoni-text">
+      "Pengalaman berorganisasi di OSIS membantu saya menjadi pribadi yang lebih percaya diri dan bertanggung jawab. Saya sangat merekomendasikan untuk bergabung."
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="find-us">
+  <h3>Find Us</h3>
+  <p>Hubungi kami melalui sosial media atau datang langsung ke sekolah.</p>
+  <div class="social-links">
+    <a href="#" target="_blank" rel="noopener">Facebook</a>|
+    <a href="#" target="_blank" rel="noopener">Instagram</a>|
+    <a href="#" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <img src="https://randomuser.me/api/portraits/men/97.jpg" alt="Siswa OSIS" />
+</section>
+
+<footer>
+  Banyak pengalaman dan kenalan yang bisa kalian dapatkan dengan mengikuti kegiatan OSIS. <br />
+  <a href="#home">Ayo join sekarang!</a>
+  <p style="margin-top: 0.5rem;">Copyright ©2024 OSIS SMA ZION</p>
+</footer>
+
+<script>
+  // Toggle menu for mobile
+  const toggleBtn = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  toggleBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>
